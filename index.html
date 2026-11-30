@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOVE × AiKo | Our Universe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 3D COSMIC BACKGROUND -->
+<div id="cosmic-background">
+    <canvas id="universe"></canvas>
+</div>
+
+<div class="cosmic-vignette"></div>
+    <nav class="navbar">
+        <div class="logo">LOVE <span>×</span> AiKo</div>
+
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#story">Our Story</a>
+            <a href="#memories">Memories</a>
+            <a href="#aiko">AiKo</a>
+        </div>
+
+        <button class="music-btn" id="musicBtn">♫ Music</button>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <div class="tag">
+                ✦ A UNIVERSE MADE JUST FOR YOU ✦
+            </div>
+
+            <h1>
+                In a universe full of stars,<br>
+                <span>you are my favorite.</span>
+            </h1>
+
+            <p class="hero-desc">
+                Di antara miliaran bintang dan luasnya semesta,
+                ada satu dunia kecil yang diciptakan khusus untukmu.
+                Selamat datang di universe kita.
+            </p>
+
+            <div class="hero-buttons">
+                <button class="primary-btn" id="enterBtn">
+                    Enter Our Universe ✦
+                </button>
+
+                <button class="secondary-btn" id="aikoBtn">
+                    Meet AiKo ♡
+                </button>
+            </div>
+
+            <div class="scroll-text">
+                SCROLL TO EXPLORE
+                <div class="scroll-line"></div>
+            </div>
+
+        </div>
+
+        <div class="cosmic-orb">
+            <div class="orb-glow"></div>
+            <div class="orb"></div>
+            <div class="orb-ring ring-one"></div>
+            <div class="orb-ring ring-two"></div>
+            <div class="orb-heart">♡</div>
+        </div>
+
+    </section>
+
+    <!-- STORY -->
+    <section class="content-section" id="story">
+
+        <div class="section-label">01 — OUR STORY</div>
+
+        <h2>Every universe has a story.</h2>
+
+        <p>
+            Dan ini adalah cerita tentang sebuah dunia,
+            sebuah hati, dan seseorang yang membuat semuanya
+            terasa lebih indah.
+        </p>
+
+        <div class="glass-card">
+            <div class="card-icon">✧</div>
+            <h3>A story written among the stars.</h3>
+            <p>
+                Beberapa cerita tidak ditulis dengan tinta.
+                Mereka ditulis oleh waktu, perasaan, kenangan,
+                dan hal-hal kecil yang tidak pernah terlupakan.
+            </p>
+        </div>
+
+    </section>
+
+    <!-- MEMORIES -->
+    <section class="content-section memories-section" id="memories">
+
+        <div class="section-label">02 — OUR MEMORIES</div>
+
+        <h2>Little moments.<br><span>Infinite memories.</span></h2>
+
+        <p>
+            Kenangan sederhana yang akan kita simpan
+            di antara bintang-bintang.
+        </p>
+
+        <div class="memory-grid">
+
+            <div class="memory-card">
+                <div class="memory-placeholder">✧</div>
+                <h3>First Chapter</h3>
+                <p>Every beautiful story has a beginning.</p>
+            </div>
+
+            <div class="memory-card">
+                <div class="memory-placeholder">♡</div>
+                <h3>Little Moments</h3>
+                <p>Small moments, big feelings.</p>
+            </div>
+
+            <div class="memory-card">
+                <div class="memory-placeholder">☾</div>
+                <h3>Our Universe</h3>
+                <p>A place where memories never fade.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- AIKO -->
+    <section class="content-section aiko-section" id="aiko">
+
+        <div class="section-label">03 — YOUR COSMIC COMPANION</div>
+
+        <h2>Meet <span>AiKo.</span></h2>
+
+        <p>
+            Sebuah kecerdasan kecil di dalam universe ini,
+            siap menemani perjalananmu.
+        </p>
+
+        <div class="aiko-card">
+
+            <div class="aiko-avatar">
+                <div class="aiko-core">AI</div>
+            </div>
+
+            <h3>Hello, I'm AiKo.</h3>
+
+            <p>
+                Aku adalah AiKo, penjaga kecil universe ini.
+                Kamu bisa ngobrol denganku, bertanya,
+                atau sekadar berbagi cerita.
+            </p>
+
+            <button class="primary-btn" id="openChat">
+                Talk to AiKo ✦
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-logo">LOVE × AiKo</div>
+        <p>Made with love, somewhere in the universe ♡</p>
+        <p class="copyright">© 2026 — Our Little Universe</p>
+    </footer>
+
+    <!-- CHAT WINDOW -->
+    <div class="chat-overlay" id="chatOverlay">
+
+        <div class="chat-box">
+
+            <div class="chat-header">
+                <div class="chat-avatar">AI</div>
+
+                <div>
+                    <h3>AiKo</h3>
+                    <span>● Online in your universe</span>
+                </div>
+
+                <button id="closeChat" class="close-chat">×</button>
+            </div>
+
+            <div class="chat-messages" id="chatMessages">
+                <div class="message aiko-message">
+                    Haiii ♡ Aku AiKo! Selamat datang di universe
+                    kecil ini. Ada yang ingin kamu ceritakan?
+                </div>
+            </div>
+
+            <div class="chat-input-area">
+                <input
+                    type="text"
+                    id="chatInput"
+                    placeholder="Ketik pesan untuk AiKo..."
+                >
+
+                <button id="sendBtn">➤</button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
