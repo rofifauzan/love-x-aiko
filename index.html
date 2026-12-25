@@ -302,6 +302,261 @@
             70% { box-shadow: 0 0 0 10px rgba(244, 63, 94, 0); }
             100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0); }
         }
+
+        /* =========================================================
+           CUTE ANIMATED COSMIC ROBOT (AiKo)
+        ========================================================= */
+        .aiko-robot-stage {
+            perspective: 900px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .aiko-robot-svg {
+            display: block;
+            overflow: visible;
+            transform-style: preserve-3d;
+            animation: robotFloat 3.4s ease-in-out infinite;
+            filter: drop-shadow(0 14px 28px rgba(168, 85, 247, 0.35));
+            transition: transform 0.3s ease;
+        }
+
+        .aiko-robot-stage:hover .aiko-robot-svg {
+            filter: drop-shadow(0 18px 36px rgba(236, 72, 153, 0.45));
+        }
+
+        .aiko-hover-shadow {
+            position: absolute;
+            bottom: -4px;
+            width: 58%;
+            height: 12px;
+            border-radius: 50%;
+            background: radial-gradient(ellipse at center, rgba(34, 211, 238, 0.55) 0%, rgba(236, 72, 153, 0.28) 45%, rgba(0, 0, 0, 0) 75%);
+            animation: shadowPulse 3.4s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .aiko-robot-body-wrap {
+            transform-origin: 60px 72px;
+            transition: transform 0.5s ease;
+        }
+
+        .aiko-head-group {
+            transform-origin: 60px 58px;
+        }
+
+        .aiko-arm-left {
+            transform-origin: 28px 72px;
+            animation: armIdleLeft 3.4s ease-in-out infinite;
+        }
+
+        .aiko-arm-right {
+            transform-origin: 92px 72px;
+            animation: armIdleRight 3.4s ease-in-out infinite;
+        }
+
+        .aiko-antenna-tip {
+            transform-origin: 60px 10px;
+            animation: antennaPulse 1.8s ease-in-out infinite;
+        }
+
+        .aiko-eyes-normal {
+            transform-origin: 60px 41px;
+            animation: robotBlink 4.8s infinite;
+        }
+
+        .aiko-eyes-happy {
+            opacity: 0;
+            transition: opacity 0.22s ease;
+        }
+
+        .aiko-mouth-idle {
+            opacity: 0.9;
+            transition: opacity 0.2s ease;
+        }
+
+        .aiko-mouth-talk {
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .aiko-talk-bar {
+            transform-box: fill-box;
+            transform-origin: center;
+        }
+
+        .aiko-sparkles {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+
+        /* Speech pop bubble for main robot */
+        .aiko-speech-pop {
+            position: absolute;
+            top: -10px;
+            right: -12px;
+            background: rgba(18, 16, 36, 0.92);
+            border: 1px solid rgba(244, 114, 182, 0.45);
+            color: #fdf2f8;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 999px;
+            box-shadow: 0 8px 24px rgba(236, 72, 153, 0.35);
+            opacity: 0;
+            transform: translateY(6px) scale(0.85);
+            transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
+            white-space: nowrap;
+            z-index: 10;
+        }
+
+        .aiko-speech-pop.show {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* STATE: WAVING */
+        .robot-waving .aiko-arm-right {
+            animation: armWave 0.42s ease-in-out infinite alternate !important;
+        }
+        .robot-waving .aiko-head-group {
+            animation: headTiltHappy 0.85s ease-in-out infinite alternate;
+        }
+        .robot-waving .aiko-eyes-normal {
+            opacity: 0;
+            animation: none;
+        }
+        .robot-waving .aiko-eyes-happy {
+            opacity: 1;
+        }
+        .robot-waving .aiko-sparkles {
+            opacity: 1;
+            animation: sparklePop 1s ease-in-out infinite;
+        }
+
+        /* STATE: TALKING */
+        .robot-talking .aiko-mouth-idle {
+            opacity: 0;
+        }
+        .robot-talking .aiko-mouth-talk {
+            opacity: 1;
+        }
+        .robot-talking .aiko-talk-bar:nth-child(1) {
+            animation: talkBar 0.36s ease-in-out infinite alternate;
+        }
+        .robot-talking .aiko-talk-bar:nth-child(2) {
+            animation: talkBar 0.28s ease-in-out infinite alternate 0.1s;
+        }
+        .robot-talking .aiko-talk-bar:nth-child(3) {
+            animation: talkBar 0.42s ease-in-out infinite alternate 0.2s;
+        }
+        .robot-talking .aiko-talk-bar:nth-child(4) {
+            animation: talkBar 0.32s ease-in-out infinite alternate 0.05s;
+        }
+        .robot-talking .aiko-talk-bar:nth-child(5) {
+            animation: talkBar 0.38s ease-in-out infinite alternate 0.15s;
+        }
+        .robot-talking .aiko-head-group {
+            animation: headTalkBob 0.45s ease-in-out infinite alternate;
+        }
+        .robot-talking .aiko-arm-left {
+            animation: armTalkLeft 0.7s ease-in-out infinite alternate;
+        }
+        .robot-talking .aiko-arm-right {
+            animation: armTalkRight 0.7s ease-in-out infinite alternate 0.2s;
+        }
+
+        /* STATE: SPINNING */
+        .robot-spinning .aiko-robot-svg {
+            animation: robotSpin360 1.25s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+        }
+        .robot-spinning .aiko-eyes-normal {
+            opacity: 0;
+            animation: none;
+        }
+        .robot-spinning .aiko-eyes-happy {
+            opacity: 1;
+        }
+        .robot-spinning .aiko-sparkles {
+            opacity: 1;
+            animation: sparklePop 0.6s ease-in-out infinite;
+        }
+
+        @keyframes robotFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+        @keyframes shadowPulse {
+            0%, 100% { transform: scaleX(1); opacity: 0.75; }
+            50% { transform: scaleX(0.8); opacity: 0.4; }
+        }
+        @keyframes armIdleLeft {
+            0%, 100% { transform: rotate(6deg); }
+            50% { transform: rotate(-4deg); }
+        }
+        @keyframes armIdleRight {
+            0%, 100% { transform: rotate(-6deg); }
+            50% { transform: rotate(4deg); }
+        }
+        @keyframes armWave {
+            0% { transform: rotate(-118deg); }
+            100% { transform: rotate(-152deg); }
+        }
+        @keyframes armTalkLeft {
+            0% { transform: rotate(8deg) translateY(0px); }
+            100% { transform: rotate(-22deg) translateY(-3px); }
+        }
+        @keyframes armTalkRight {
+            0% { transform: rotate(-8deg) translateY(0px); }
+            100% { transform: rotate(22deg) translateY(-3px); }
+        }
+        @keyframes headTiltHappy {
+            0% { transform: rotate(-5deg); }
+            100% { transform: rotate(5deg); }
+        }
+        @keyframes headTalkBob {
+            0% { transform: translateY(0px) rotate(-1.5deg); }
+            100% { transform: translateY(-2.5px) rotate(1.5deg); }
+        }
+        @keyframes antennaPulse {
+            0%, 100% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.22); opacity: 1; }
+        }
+        @keyframes robotBlink {
+            0%, 44%, 48%, 94%, 98%, 100% { transform: scaleY(1); }
+            46%, 96% { transform: scaleY(0.1); }
+        }
+        @keyframes talkBar {
+            0% { transform: scaleY(0.35); }
+            100% { transform: scaleY(1.35); }
+        }
+        @keyframes robotSpin360 {
+            0% { transform: rotateY(0deg) translateY(0px); }
+            50% { transform: rotateY(180deg) translateY(-10px) scale(1.06); }
+            100% { transform: rotateY(360deg) translateY(0px); }
+        }
+        @keyframes sparklePop {
+            0%, 100% { transform: scale(0.95); opacity: 0.85; }
+            50% { transform: scale(1.12); opacity: 1; }
+        }
+
+        .robot-action-pill {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            transition: all 0.25s ease;
+        }
+        .robot-action-pill:hover, .robot-action-pill.active {
+            background: rgba(236, 72, 153, 0.2);
+            border-color: rgba(244, 114, 182, 0.55);
+            color: #fff;
+            transform: translateY(-1px);
+        }
     </style>
 </head>
 <body class="antialiased selection:bg-pink-500/30 selection:text-white">
@@ -498,11 +753,25 @@
                 <div class="absolute inset-0 bg-gradient-to-b from-purple-500/10 via-transparent to-cyan-500/10 pointer-events-none"></div>
 
                 <div class="relative z-10 flex flex-col items-center">
-                    <div class="relative mb-6">
-                        <div class="absolute -inset-2 rounded-full bg-gradient-to-r from-pink-500 via-purple-500 to-cyan-400 blur-md opacity-70 animate-pulse"></div>
-                        <div class="relative w-24 h-24 rounded-full bg-[#0b0a1a] border border-white/20 flex items-center justify-center shadow-2xl">
-                            <span class="font-display font-bold text-2xl text-gradient">AI</span>
+                    <div class="relative mb-5 flex flex-col items-center">
+                        <div class="absolute inset-0 rounded-full bg-gradient-to-r from-pink-500/35 via-purple-500/35 to-cyan-400/35 blur-2xl scale-110 pointer-events-none"></div>
+                        <div id="mainAikoRobot" class="aiko-robot-stage" title="Klik AiKo untuk berinteraksi!">
+                            <span id="mainRobotSpeech" class="aiko-speech-pop">Haiii! ♡</span>
+                            <div class="aiko-hover-shadow"></div>
                         </div>
+                    </div>
+
+                    <!-- Interactive Robot Animation Pills -->
+                    <div class="flex flex-wrap items-center justify-center gap-2 mb-6">
+                        <button type="button" data-robot-action="wave" class="robot-action-pill px-3.5 py-1.5 rounded-full text-xs text-slate-200 font-medium active:scale-95">
+                            👋 Lambaikan Tangan
+                        </button>
+                        <button type="button" data-robot-action="talk" class="robot-action-pill px-3.5 py-1.5 rounded-full text-xs text-slate-200 font-medium active:scale-95">
+                            💬 Ngomong
+                        </button>
+                        <button type="button" data-robot-action="spin" class="robot-action-pill px-3.5 py-1.5 rounded-full text-xs text-slate-200 font-medium active:scale-95">
+                            🔄 Putar Badan
+                        </button>
                     </div>
 
                     <h3 class="text-2xl sm:text-3xl font-bold text-white mb-3">Hello, I'm AiKo.</h3>
@@ -547,12 +816,10 @@
             <!-- Chat Header -->
             <div class="px-4 sm:px-6 py-3.5 border-b border-white/10 flex items-center justify-between bg-white/[0.02]">
                 <div class="flex items-center gap-3">
-                    <div class="relative">
-                        <div class="absolute -inset-0.5 rounded-full bg-gradient-to-tr from-pink-500 via-purple-500 to-cyan-400 blur-[2px] opacity-85"></div>
-                        <div class="relative w-10 h-10 rounded-full bg-[#0c0b18] flex items-center justify-center border border-white/15">
-                            <span class="font-display font-bold text-sm text-gradient">AI</span>
-                        </div>
-                        <span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#0c0b18]"></span>
+                    <div class="relative flex items-center justify-center">
+                        <div class="absolute -inset-1 rounded-full bg-gradient-to-tr from-pink-500/60 via-purple-500/60 to-cyan-400/60 blur-sm opacity-75"></div>
+                        <div id="headerAikoRobot" class="relative w-11 h-11 rounded-full bg-[#0f0d24]/90 flex items-center justify-center border border-white/15 overflow-visible"></div>
+                        <span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#0c0b18] z-10"></span>
                     </div>
 
                     <div>
@@ -590,10 +857,10 @@
             <div id="chatMessages" class="flex-1 overflow-y-auto chat-scroll p-4 sm:p-6 space-y-6">
                 <!-- Welcome Empty State -->
                 <div id="chatWelcome" class="min-h-full flex flex-col items-center justify-center text-center py-8 px-2">
-                    <div class="relative mb-5">
-                        <div class="absolute -inset-3 rounded-full bg-gradient-to-tr from-pink-500/40 via-purple-500/40 to-cyan-400/40 blur-xl"></div>
-                        <div class="relative w-16 h-16 rounded-2xl bg-white/5 border border-white/15 flex items-center justify-center text-3xl">
-                            ✦
+                    <div class="relative mb-5 flex items-center justify-center">
+                        <div class="absolute -inset-4 rounded-full bg-gradient-to-tr from-pink-500/35 via-purple-500/35 to-cyan-400/35 blur-xl"></div>
+                        <div id="welcomeAikoRobot" class="aiko-robot-stage robot-waving">
+                            <div class="aiko-hover-shadow"></div>
                         </div>
                     </div>
                     <h4 class="font-display text-2xl sm:text-3xl font-bold text-white mb-2">
@@ -665,7 +932,7 @@
                         </button>
                     </div>
                     <p class="text-[10px] sm:text-[11px] text-center text-slate-500 mt-2">
-                        AiKo ditenagai oleh Gemini API • Dibuat khusus untuk universe kita ♡
+                        AiKo ditenagai oleh NVIDIA NIM API • Dibuat khusus untuk universe kita ♡
                     </p>
                 </div>
             </div>
@@ -673,6 +940,208 @@
     </div>
 
     <script>
+        /* =========================================================
+           0. KONFIGURASI NVIDIA NIM API (TEMPEL API KEY DI SINI!)
+        ========================================================= */
+        const NVIDIA_API_URL = "https://integrate.api.nvidia.com/v1/chat/completions";
+        const NVIDIA_API_KEY = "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";
+        const NVIDIA_MODEL   = "meta/llama-3.3-70b-instruct";
+
+        /* =========================================================
+           0.5. CUTE ANIMATED COSMIC ROBOT GENERATOR (AiKo)
+        ========================================================= */
+        let robotUidCounter = 0;
+        function createAiKoRobotSVG(sizePx = 148) {
+            const uid = 'aiko-' + (++robotUidCounter);
+            return `
+            <svg class="aiko-robot-svg" width="${sizePx}" height="${sizePx}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Robot AI AiKo">
+                <defs>
+                    <linearGradient id="${uid}-shell" x1="20" y1="15" x2="100" y2="105" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#ffffff"/>
+                        <stop offset="55%" stop-color="#ede9fe"/>
+                        <stop offset="100%" stop-color="#c4b5fd"/>
+                    </linearGradient>
+                    <linearGradient id="${uid}-visor" x1="30" y1="28" x2="90" y2="56" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#0f172a"/>
+                        <stop offset="100%" stop-color="#1e1b4b"/>
+                    </linearGradient>
+                    <linearGradient id="${uid}-glow" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#22d3ee"/>
+                        <stop offset="55%" stop-color="#c084fc"/>
+                        <stop offset="100%" stop-color="#f472b6"/>
+                    </linearGradient>
+                    <radialGradient id="${uid}-jet" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.95"/>
+                        <stop offset="60%" stop-color="#a855f7" stop-opacity="0.45"/>
+                        <stop offset="100%" stop-color="#ec4899" stop-opacity="0"/>
+                    </radialGradient>
+                </defs>
+
+                <!-- Sparkles shown when waving/spinning -->
+                <g class="aiko-sparkles">
+                    <path d="M16 24L18.5 29.5L24 32L18.5 34.5L16 40L13.5 34.5L8 32L13.5 29.5L16 24Z" fill="#f472b6"/>
+                    <path d="M104 20L106 24.5L110.5 26.5L106 28.5L104 33L102 28.5L97.5 26.5L102 24.5L104 20Z" fill="#22d3ee"/>
+                    <circle cx="96" cy="52" r="2.6" fill="#fde047"/>
+                    <circle cx="22" cy="56" r="2.2" fill="#c084fc"/>
+                </g>
+
+                <g class="aiko-robot-body-wrap">
+                    <!-- Hover Jetpack Glow -->
+                    <ellipse cx="60" cy="105" rx="18" ry="8" fill="url(#${uid}-jet)"/>
+
+                    <!-- Left Arm -->
+                    <g class="aiko-arm-left">
+                        <rect x="17" y="69" width="14" height="24" rx="7" fill="url(#${uid}-shell)" stroke="#ddd6fe" stroke-width="1"/>
+                        <circle cx="24" cy="91" r="4.5" fill="#22d3ee" opacity="0.85"/>
+                    </g>
+
+                    <!-- Right Arm -->
+                    <g class="aiko-arm-right">
+                        <rect x="89" y="69" width="14" height="24" rx="7" fill="url(#${uid}-shell)" stroke="#ddd6fe" stroke-width="1"/>
+                        <circle cx="96" cy="91" r="4.5" fill="#f472b6" opacity="0.9"/>
+                    </g>
+
+                    <!-- Torso -->
+                    <path d="M36 68C36 64 42 62 60 62C78 62 84 64 84 68L80 94C79 99 73 102 60 102C47 102 41 99 40 94L36 68Z" fill="url(#${uid}-shell)" stroke="#ffffff" stroke-width="1.2"/>
+                    <!-- Chest Core Heart -->
+                    <rect x="47" y="72" width="26" height="15" rx="7.5" fill="#0f172a" stroke="url(#${uid}-glow)" stroke-width="1.4"/>
+                    <path d="M60 83.2C60 83.2 54.5 79.8 54.5 76.9C54.5 75.3 55.8 74.1 57.3 74.1C58.4 74.1 59.4 74.8 60 75.8C60.6 74.8 61.6 74.1 62.7 74.1C64.2 74.1 65.5 75.3 65.5 76.9C65.5 79.8 60 83.2 60 83.2Z" fill="#f472b6"/>
+
+                    <!-- Head Group -->
+                    <g class="aiko-head-group">
+                        <!-- Antenna -->
+                        <line x1="60" y1="21" x2="60" y2="11" stroke="#c4b5fd" stroke-width="3" stroke-linecap="round"/>
+                        <g class="aiko-antenna-tip">
+                            <circle cx="60" cy="9" r="5.5" fill="url(#${uid}-glow)"/>
+                            <circle cx="60" cy="9" r="2.2" fill="#ffffff"/>
+                        </g>
+
+                        <!-- Side Ear Pods -->
+                        <rect x="19" y="34" width="10" height="18" rx="5" fill="#a855f7"/>
+                        <rect x="91" y="34" width="10" height="18" rx="5" fill="#22d3ee"/>
+
+                        <!-- Helmet -->
+                        <rect x="25" y="19" width="70" height="47" rx="22" fill="url(#${uid}-shell)" stroke="#ffffff" stroke-width="1.5"/>
+                        <!-- Glossy Top Highlight -->
+                        <path d="M38 26C44 22.5 52 21.5 64 22.5" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" opacity="0.85"/>
+
+                        <!-- Dark Visor Face Screen -->
+                        <rect x="33" y="27" width="54" height="31" rx="14" fill="url(#${uid}-visor)" stroke="url(#${uid}-glow)" stroke-width="1.4"/>
+
+                        <!-- Cheeks -->
+                        <ellipse cx="42" cy="48" rx="4" ry="2.2" fill="#f472b6" opacity="0.5"/>
+                        <ellipse cx="78" cy="48" rx="4" ry="2.2" fill="#f472b6" opacity="0.5"/>
+
+                        <!-- Normal Blinking Eyes -->
+                        <g class="aiko-eyes-normal">
+                            <ellipse cx="47" cy="40" rx="4.5" ry="5.5" fill="#22d3ee"/>
+                            <circle cx="48.5" cy="38.2" r="1.7" fill="#ffffff"/>
+                            <ellipse cx="73" cy="40" rx="4.5" ry="5.5" fill="#22d3ee"/>
+                            <circle cx="74.5" cy="38.2" r="1.7" fill="#ffffff"/>
+                        </g>
+
+                        <!-- Happy Arc Eyes (^ ^) -->
+                        <g class="aiko-eyes-happy">
+                            <path d="M42 42C43.5 36.5 50.5 36.5 52 42" stroke="#f472b6" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+                            <path d="M68 42C69.5 36.5 76.5 36.5 78 42" stroke="#f472b6" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+                        </g>
+
+                        <!-- Idle Cute Smile -->
+                        <path class="aiko-mouth-idle" d="M55 49.5C57.5 52 62.5 52 65 49.5" stroke="#c084fc" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+
+                        <!-- Talking Sound-Wave Mouth Bars -->
+                        <g class="aiko-mouth-talk">
+                            <rect class="aiko-talk-bar" x="51" y="48.5" width="2.4" height="5" rx="1.2" fill="#22d3ee"/>
+                            <rect class="aiko-talk-bar" x="55" y="47" width="2.4" height="8" rx="1.2" fill="#c084fc"/>
+                            <rect class="aiko-talk-bar" x="59" y="46" width="2.4" height="10" rx="1.2" fill="#f472b6"/>
+                            <rect class="aiko-talk-bar" x="63" y="47" width="2.4" height="8" rx="1.2" fill="#c084fc"/>
+                            <rect class="aiko-talk-bar" x="67" y="48.5" width="2.4" height="5" rx="1.2" fill="#22d3ee"/>
+                        </g>
+                    </g>
+                </g>
+            </svg>`;
+        }
+
+        function initAiKoRobots() {
+            const mainRobot = document.getElementById('mainAikoRobot');
+            const headerRobot = document.getElementById('headerAikoRobot');
+            const welcomeRobot = document.getElementById('welcomeAikoRobot');
+
+            if (mainRobot) {
+                mainRobot.insertAdjacentHTML('afterbegin', createAiKoRobotSVG(156));
+            }
+            if (headerRobot) {
+                headerRobot.innerHTML = createAiKoRobotSVG(38);
+            }
+            if (welcomeRobot) {
+                welcomeRobot.insertAdjacentHTML('afterbegin', createAiKoRobotSVG(112));
+            }
+
+            // Interactive & Autonomous Animation Cycle for Main Robot
+            const speechPop = document.getElementById('mainRobotSpeech');
+            const actionPills = document.querySelectorAll('.robot-action-pill');
+            const actions = ['wave', 'talk', 'spin', 'idle'];
+            const speechMap = {
+                wave: 'Haiii! ♡',
+                talk: 'Yuk ngobrol! ✦',
+                spin: 'Weee~ ✨',
+                idle: ''
+            };
+            let currentActionIdx = 0;
+            let actionTimer = null;
+            let speechTimer = null;
+
+            function setRobotState(action, isManual = false) {
+                if (!mainRobot) return;
+                mainRobot.classList.remove('robot-waving', 'robot-talking', 'robot-spinning');
+                actionPills.forEach(p => p.classList.toggle('active', p.dataset.robotAction === action));
+
+                if (action === 'wave') mainRobot.classList.add('robot-waving');
+                if (action === 'talk') mainRobot.classList.add('robot-talking');
+                if (action === 'spin') {
+                    void mainRobot.offsetWidth; // restart spin animation cleanly
+                    mainRobot.classList.add('robot-spinning');
+                }
+
+                if (speechPop) {
+                    const msg = speechMap[action] || '';
+                    if (msg) {
+                        speechPop.textContent = msg;
+                        speechPop.classList.add('show');
+                        clearTimeout(speechTimer);
+                        speechTimer = setTimeout(() => speechPop.classList.remove('show'), 2200);
+                    } else {
+                        speechPop.classList.remove('show');
+                    }
+                }
+
+                if (isManual) {
+                    clearInterval(actionTimer);
+                    actionTimer = setInterval(cycleNextAction, 4200);
+                }
+            }
+
+            function cycleNextAction() {
+                currentActionIdx = (currentActionIdx + 1) % actions.length;
+                setRobotState(actions[currentActionIdx], false);
+            }
+
+            if (mainRobot) {
+                mainRobot.addEventListener('click', () => {
+                    currentActionIdx = (currentActionIdx + 1) % 3;
+                    setRobotState(actions[currentActionIdx], true);
+                });
+                actionPills.forEach(pill => {
+                    pill.addEventListener('click', () => {
+                        setRobotState(pill.dataset.robotAction, true);
+                    });
+                });
+                // Start lively cycle
+                setRobotState('wave', false);
+                actionTimer = setInterval(cycleNextAction, 3800);
+            }
+        }
+
         /* =========================================================
            1. UTILITIES: TOAST & CLIPBOARD
         ========================================================= */
@@ -1316,7 +1785,9 @@
             wrapper.id = 'typingIndicator';
             wrapper.className = 'flex items-start gap-3';
             wrapper.innerHTML = `
-                <div class="w-8 h-8 rounded-full bg-white/5 border border-white/15 flex items-center justify-center text-xs font-bold text-gradient shrink-0 mt-0.5">AI</div>
+                <div class="w-9 h-9 rounded-full bg-white/5 border border-white/15 flex items-center justify-center shrink-0 mt-0.5 robot-talking">
+                    ${createAiKoRobotSVG(30)}
+                </div>
                 <div class="rounded-3xl rounded-tl-sm px-5 py-4 bg-white/[0.05] border border-white/10 flex items-center gap-1.5">
                     <span class="typing-dot"></span>
                     <span class="typing-dot"></span>
@@ -1332,7 +1803,9 @@
             wrapper.className = 'flex items-start gap-3 group';
             const contentId = 'msg-' + Date.now();
             wrapper.innerHTML = `
-                <div class="w-8 h-8 rounded-full bg-white/5 border border-white/15 flex items-center justify-center text-xs font-bold text-gradient shrink-0 mt-0.5">AI</div>
+                <div class="w-9 h-9 rounded-full bg-white/5 border border-white/15 flex items-center justify-center shrink-0 mt-0.5">
+                    ${createAiKoRobotSVG(30)}
+                </div>
                 <div class="flex-1 max-w-[88%] sm:max-w-[80%]">
                     <div id="${contentId}" class="text-slate-200 text-sm sm:text-[15px] leading-relaxed py-1">
                         ${formatMessageHTML(text)}
@@ -1367,7 +1840,7 @@
             });
             wrapper.querySelector('.regen-btn').addEventListener('click', () => {
                 if (lastUserPrompt && !isGenerating) {
-                    callGeminiForAiKo(lastUserPrompt, true);
+                    callNvidiaForAiKo(lastUserPrompt, true);
                 }
             });
         }
@@ -1388,41 +1861,41 @@
             updateComposerState();
             appendTypingIndicator();
 
+            // Activate talking animation on chat header robot while replying
+            const headerRobot = document.getElementById('headerAikoRobot');
+            if (headerRobot) headerRobot.classList.add('robot-talking');
+
             if (!isRegen) {
-                conversationHistory.push({ role: 'user', parts: [{ text: userText }] });
+                conversationHistory.push({ role: 'user', content: userText });
             }
 
-            const apiKey = "";
-            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-
-            const payload = {
-                contents: conversationHistory,
-                systemInstruction: {
-                    parts: [{ text: getSystemPrompt() }]
-                }
-            };
-
-            let replyText = 'Maaf ya, sinyal dari bintang-bintang sedang sedikit terganggu ✦ Coba kirim lagi sebentar ya ♡';
+            let replyText = 'Maaf ya, sinyal dari bintang-bintang sedang sedikit terganggu ✦ Pastikan API Key NVIDIA kamu sudah ditempel di NVIDIA_API_KEY ya ♡';
             try {
-                const delays = [1000, 2000, 4000];
-                let response;
-                for (let attempt = 0; attempt <= delays.length; attempt++) {
-                    response = await fetch(apiUrl, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(payload)
-                    });
-                    if (response.ok) break;
-                    if (attempt < delays.length) {
-                        await new Promise(r => setTimeout(r, delays[attempt]));
-                    }
-                }
+                const messages = [
+                    { role: 'system', content: getSystemPrompt() },
+                    ...conversationHistory
+                ];
+
+                const response = await fetch(NVIDIA_API_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${NVIDIA_API_KEY}`
+                    },
+                    body: JSON.stringify({
+                        model: NVIDIA_MODEL,
+                        messages,
+                        temperature: 0.7,
+                        max_tokens: 512
+                    })
+                });
+
                 if (response && response.ok) {
                     const result = await response.json();
-                    const candidate = result.candidates?.[0];
-                    if (candidate?.content?.parts?.[0]?.text) {
-                        replyText = candidate.content.parts[0].text;
-                        conversationHistory.push({ role: 'model', parts: [{ text: replyText }] });
+                    const content = result.choices?.[0]?.message?.content;
+                    if (content) {
+                        replyText = content;
+                        conversationHistory.push({ role: 'assistant', content: replyText });
                     }
                 }
             } catch (err) {
@@ -1431,6 +1904,7 @@
 
             const typingEl = document.getElementById('typingIndicator');
             if (typingEl) typingEl.remove();
+            if (headerRobot) headerRobot.classList.remove('robot-talking');
 
             appendAiMessage(replyText);
             isGenerating = false;
@@ -1444,7 +1918,7 @@
             chatInput.value = '';
             updateComposerState();
             appendUserMessage(text);
-            callGeminiForAiKo(text, false);
+            callNvidiaForAiKo(text, false);
         }
 
         /* =========================================================
@@ -1452,6 +1926,7 @@
         ========================================================= */
         window.addEventListener('load', () => {
             initUniverse();
+            initAiKoRobots();
         });
     </script>
 </body>
